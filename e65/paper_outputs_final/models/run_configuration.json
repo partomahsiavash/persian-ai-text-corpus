@@ -1,0 +1,15 @@
+{
+    "build":  "v3.0-final",
+    "base_dir":  ".",
+    "random_state":  42,
+    "word_max_features":  40000,
+    "char_max_features":  70000,
+    "n_bootstrap":  1000,
+    "group_bootstrap":  800,
+    "ensemble_weights":  [
+                             0.390345544900389,
+                             0.4629424448592563,
+                             0.1467120102403547
+                         ],
+    "decision_threshold":  0.44
+}

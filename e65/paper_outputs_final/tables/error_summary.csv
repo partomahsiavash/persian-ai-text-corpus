@@ -1,0 +1,13 @@
+﻿error_type,source,category,n_errors
+Human→AI false positive,Human,علوم انسانی,7
+Human→AI false positive,Human,علوم پزشکی,7
+Human→AI false positive,Human,علوم نظری,6
+AI→Human false negative,deepseek-v3.1,تاریخ و زندگی‌نامه,5
+Human→AI false positive,Human,علوم مهندسی,4
+Human→AI false positive,Human,تاریخ و زندگی‌نامه,2
+AI→Human false negative,deepseek-v3.1,علوم مهندسی,2
+AI→Human false negative,deepseek-v3.1,علوم نظری,2
+AI→Human false negative,deepseek-v3.1,علوم انسانی,1
+AI→Human false negative,gpt-4o-mini,علوم پزشکی,1
+AI→Human false negative,gemini-2.5-flash-lite,علوم پزشکی,1
+AI→Human false negative,gpt-4o-mini,علوم انسانی,1

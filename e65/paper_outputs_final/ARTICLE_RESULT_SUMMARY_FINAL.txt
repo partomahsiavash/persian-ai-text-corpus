@@ -1,0 +1,67 @@
+Persian AI-Generated Text Detection — FINAL Result Summary
+================================================================
+
+Build: v3.0-final
+Dataset path: E:\private information\Military service\Article\Tasavori paper\persian-ai-text-corpus-main
+Total records: 4,000
+Train / Validation / Test: 2800 / 400 / 800
+Primary method: MultiView Ensemble
+Validation-selected threshold: 0.440
+Ensemble weights (Word / Char / Stylometry): 0.390 / 0.463 / 0.147
+
+PRIMARY HELD-OUT TEST METRICS
+------------------------------------
+accuracy: 0.9513
+balanced_accuracy: 0.9242
+precision_macro: 0.9440
+recall_macro: 0.9242
+f1_macro: 0.9335
+mcc: 0.8680
+roc_auc: 0.9888
+pr_auc: 0.9961
+
+95% BOOTSTRAP CONFIDENCE INTERVALS
+           metric  estimate  ci95_low  ci95_high
+         accuracy  0.951250  0.936250   0.965000
+balanced_accuracy  0.924167  0.898713   0.946692
+         f1_macro  0.933537  0.912774   0.952071
+              mcc  0.867973  0.827212   0.905086
+          roc_auc  0.988825  0.982996   0.993554
+           pr_auc  0.996139  0.993880   0.997907
+
+McNEMAR EXACT TESTS VS PROPOSED MULTIVIEW
+           model_a        model_b  a_correct_b_wrong  a_wrong_b_correct  discordant_total  exact_p_value
+MultiView Ensemble Word TF-IDF LR                 23                  9                32   2.006161e-02
+MultiView Ensemble Char TF-IDF LR                 18                  8                26   7.551870e-02
+MultiView Ensemble  Stylometry LR                110                 24               134   2.360972e-14
+MultiView Ensemble      Hybrid LR                 29                 22                51   4.010620e-01
+
+CALIBRATION METRICS
+                                model  brier_score  ece_10_bins  log_loss
+Proposed MultiView (Platt-calibrated)     0.035482     0.018284  0.115873
+                               Hybrid     0.043753     0.039557  0.159520
+             Proposed MultiView (raw)     0.060490     0.152473  0.242347
+                     Character TF-IDF     0.061300     0.120724  0.231699
+                          Word TF-IDF     0.065508     0.123611  0.248232
+                           Stylometry     0.113799     0.121632  0.371301
+
+LEAKAGE-SAFE CROSS-GENERATOR GENERALIZATION
+    heldout_generator  n_train  n_test  best_c_word  best_c_char  best_c_style  weight_word  weight_char  weight_style  threshold  accuracy  balanced_accuracy  f1_macro  f1_ci95_low  f1_ci95_high  roc_auc  heldout_ai_recall  recall_ci95_low  recall_ci95_high
+        deepseek-v3.1     2400     400          4.0          1.0           0.5     0.431607     0.399680      0.168713       0.49    0.8800             0.8800  0.879491     0.844682      0.909675 0.964975              0.815         0.755429          0.862698
+gemini-2.5-flash-lite     2400     400          2.0          4.0           2.0     0.411544     0.423424      0.165032       0.46    0.9325             0.9325  0.932449     0.904978      0.954999 0.985600              0.960         0.923068          0.979594
+          gpt-4o-mini     2400     400          0.5          4.0           2.0     0.359181     0.454763      0.186056       0.44    0.9175             0.9175  0.917351     0.887482      0.944801 0.981875              0.960         0.923068          0.979594
+
+SYNTHETIC ROBUSTNESS STRESS TEST
+                     condition  accuracy  balanced_accuracy  f1_macro  f1_ci95_low  f1_ci95_high  roc_auc  delta_f1_vs_original  delta_ci95_low  delta_ci95_high
+                      Original   0.95125           0.924167  0.933537     0.911414      0.951136 0.988825              0.000000        0.000000         0.000000
+            Remove punctuation   0.92250           0.923333  0.901700     0.878531      0.923651 0.981592             -0.031837       -0.052690        -0.011026
+                ZWNJ to spaces   0.93250           0.940000  0.914878     0.891696      0.936534 0.987425             -0.018659       -0.040844         0.003064
+Combined light informalization   0.84750           0.890000  0.824793     0.794139      0.851903 0.979533             -0.108743       -0.138565        -0.078905
+
+EXTERNAL SOCIAL-MEDIA VALIDATION
+No external social-media test file found; external validation was skipped.
+
+IMPORTANT LIMITATION
+The base corpus contains encyclopedic Persian prose rather than genuine social-media posts.
+Synthetic perturbations are robustness stress tests only. Claims about Persian social media
+should be based on a genuine external social-media test set when available.
