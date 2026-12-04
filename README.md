@@ -1,8 +1,6 @@
 # Persian AI Text Corpus
 
-![Project cover](assets/
-cover.png
-)
+![Project cover](assets/cover.png)
 
 Research resources for detecting AI-generated Persian encyclopedic text.
 
